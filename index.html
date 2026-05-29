@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Presupuesto</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Calculadora de Presupuesto</h1>
+
+    <form id="formulario">
+
+        <div class="grupo">
+            <label for="categoria">Categoría de Gasto</label>
+            <select id="categoria" name="categoria" required>
+                <option value="" disabled selected>Seleccione una categoría</option>
+                <option value="Transporte">Transporte</option>
+                <option value="Alimentos">Alimentos</option>
+                <option value="Alojamiento">Alojamiento</option>
+                <option value="Otros">Otros</option>
+            </select>
+        </div>
+
+        <div class="grupo hidden" id="grupo-motivo">
+            <label for="motivo">Especifique el motivo</label>
+            <input type="text" id="motivo" maxlength="20" placeholder="Ej. Souvenirs, Tips, etc" />
+            <small id="conteo-motivo" class="conteo">0/20</small>
+        </div>
+
+        <div class="grupo">
+            <label>Monto del Gasto ($)</label>
+            <input type="text" id="monto" inputmode="numeric" placeholder="Ingrese el monto" maxlength="20" required>
+        </div>
+
+
+        <p id="error" class="error"></p>
+
+        <button type="submit" id="btnGuardar">
+            Registrar Gasto
+        </button>
+
+    </form>
+    <div class="resumen">
+        <h3>Total Acumulado</h3>
+        <div class="total-display">$<span id="totalAcumulado">0</span></div>
+    </div>
+
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Categoría</th>
+                <th>Monto</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody id="tablaGastos"></tbody>
+
+    </table>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
